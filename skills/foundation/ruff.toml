@@ -1,0 +1,27 @@
+# Lint rules that turn KISS, YAGNI and fail-fast into checks Claude must pass.
+[lint]
+extend-select = [
+  "C90",  # function complexity (KISS)
+  "PLR",  # too many arguments, branches, returns or statements (KISS)
+  "SIM",  # code that can be written more simply (KISS)
+  "RET",  # needless else or assignment before return (KISS)
+  "ARG",  # unused arguments (YAGNI)
+  "ERA",  # commented-out code (YAGNI)
+  "BLE",  # blind `except Exception` (fail fast)
+  "S110", # `try`/`except`/`pass` (never swallow errors)
+  "B",    # likely bugs
+  "UP",   # modern Python syntax
+  "I",    # sorted imports
+  "N",    # PEP 8 naming
+  "TID251", # banned imports: no mocks (see below)
+]
+ignore = ["PLR2004"]  # "magic numbers": too noisy in tests
+
+[lint.mccabe]
+max-complexity = 8
+
+[lint.flake8-bandit]
+check-typed-exception = true  # S110 also flags `except OSError: pass`; use contextlib.suppress to ignore on purpose
+
+[lint.flake8-tidy-imports.banned-api]
+"unittest.mock".msg = "No mocks: use plain values, real temp files, or a small hand-written fake."

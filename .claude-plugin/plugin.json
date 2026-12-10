@@ -1,0 +1,14 @@
+{
+  "name": "blueprint",
+  "version": "0.1.0",
+  "description": "Spec-first Python with uv, ruff, ty and pytest: write a spec, build it test-first, and refuse to call work done until the check passes.",
+  "author": { "name": "Adam Hallengreen" },
+  "keywords": ["python", "uv", "ruff", "ty", "pytest", "spec", "tdd"],
+  "lspServers": {
+    "ty": {
+      "command": "ty",
+      "args": ["server"],
+      "extensionToLanguage": { ".py": "python", ".pyi": "python" }
+    }
+  }
+}

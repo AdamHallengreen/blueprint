@@ -1,0 +1,49 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --script --quiet \"${CLAUDE_PLUGIN_ROOT}/hooks/format.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --script --quiet \"${CLAUDE_PLUGIN_ROOT}/hooks/verify_on_stop.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --script --quiet \"${CLAUDE_PLUGIN_ROOT}/hooks/verify_on_stop.py\"",
+            "timeout": 620
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --script --quiet \"${CLAUDE_PLUGIN_ROOT}/hooks/verify_on_stop.py\"",
+            "timeout": 620
+          }
+        ]
+      }
+    ]
+  }
+}
